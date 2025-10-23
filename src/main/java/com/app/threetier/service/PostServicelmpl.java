@@ -18,8 +18,8 @@ public class PostServicelmpl implements PostService{
     private final PostDAO postDAO;
 
     @Override
-    public void writePost(PostVO postVO) {
-        postDAO.writePost(postVO);
+    public Long writePost(PostVO postVO) {
+        return postDAO.writePost(postVO);
     }
 
     @Override

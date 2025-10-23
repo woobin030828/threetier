@@ -11,7 +11,7 @@ import java.util.Optional;
 
 @Mapper
 public interface PostMapper {
-    public void insert(PostVO postVO);
+    public Long insert(PostVO postVO);
     public Optional<PostMemberDTO> select(Long id);
     public List<PostMemberDTO> selectAll();
     public void update(PostVO postVO);

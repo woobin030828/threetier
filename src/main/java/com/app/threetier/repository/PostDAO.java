@@ -16,8 +16,9 @@ import java.util.Optional;
 public class PostDAO {
     private final PostMapper postMapper;
 
-    public void writePost(PostVO postVO){
+    public Long writePost(PostVO postVO){
         postMapper.insert(postVO);
+        return postVO.getId();
     }
     public void updatePostReadCount(Long id){
         postMapper.updatePostReadCount(id);

@@ -6,7 +6,7 @@ import com.app.threetier.domain.vo.PostVO;
 import java.util.List;
 
 public interface PostService {
-    public void writePost(PostVO postVO);
+    public Long writePost(PostVO postVO);
     public void updatePost(PostVO postVO);
     public void deletePost(Long id);
     public void updatePostReadCount(Long id);

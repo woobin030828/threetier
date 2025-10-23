@@ -12,22 +12,24 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
-@Controller
+@RestController
 @RequestMapping("/posts/*")
 @RequiredArgsConstructor
 public class PostAPI {
     private final PostService postService;
 
     @PostMapping("write")
-    public ResponseEntity<ApiResonseDTO> writePost(PostVO postVO) {
-        postService.writePost(postVO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResonseDTO.of("작성 완료"));
+    public ResponseEntity<ApiResonseDTO> writePost(@RequestBody PostVO postVO) {
+        Long id = postService.writePost(postVO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResonseDTO.of("작성 완료", id));
     }
 
-    @GetMapping("read")
-    public ResponseEntity<ApiResonseDTO> readPost(Long id) {
+    @GetMapping("read/{id}")
+    public ResponseEntity<ApiResonseDTO> readPost(@RequestBody Long id) {
         PostMemberDTO foundPost = postService.selectPost(id);
+        postService.updatePostReadCount(id);
         return ResponseEntity.status(HttpStatus.OK).body(ApiResonseDTO.of("게시글 로딩 완료", foundPost));
     }
 
@@ -38,19 +40,19 @@ public class PostAPI {
     }
 
     @PutMapping("update")
-    public ResponseEntity<ApiResonseDTO> updatePost(PostVO postVO){
+    public ResponseEntity<ApiResonseDTO> updatePost(@RequestBody PostVO postVO){
         postService.updatePost(postVO);
         return ResponseEntity.status(HttpStatus.OK).body(ApiResonseDTO.of("게시글 수정 완료"));
     }
 
     @PutMapping("update-read-count")
-    public ResponseEntity<ApiResonseDTO> updatePostReadCount(Long id){
+    public ResponseEntity<ApiResonseDTO> updatePostReadCount(@RequestBody Long id){
         postService.updatePostReadCount(id);
         return ResponseEntity.status(HttpStatus.OK).body(ApiResonseDTO.of("게시글 조회수 증가 완료"));
     }
 
     @DeleteMapping("delete")
-    public ResponseEntity<ApiResonseDTO> deletePost(Long id){
+    public ResponseEntity<ApiResonseDTO> deletePost(@RequestBody Long id){
         postService.deletePost(id);
         return ResponseEntity.status(HttpStatus.OK).body(ApiResonseDTO.of("게시글 삭제 완료"));
     }

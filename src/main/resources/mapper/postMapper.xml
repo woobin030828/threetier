@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.app.threetier.mapper.PostMapper">
-    <insert id="insert" parameterType="PostVO">
+    <insert id="insert" parameterType="PostVO" useGeneratedKeys="false">
+        <selectKey keyProperty="id" resultType="java.lang.Long" order="BEFORE">
+            SELECT SEQ_POST.NEXTVAL FROM DUAL
+        </selectKey>
         INSERT INTO TBL_POST(ID, POST_TITLE, POST_CONTENT, MEMBER_ID)
-        VALUES (SEQ_POST.NEXTVAL, #{postTitle}, #{postContent}, #{memberId})
+        VALUES (#{id}, #{postTitle}, #{postContent}, #{memberId})
     </insert>
 <!--    List<PostMemberDTO>   -->
     <select id="selectAll" resultType="PostMemberDTO">

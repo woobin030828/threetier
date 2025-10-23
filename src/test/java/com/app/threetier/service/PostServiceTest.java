@@ -22,7 +22,8 @@ public class PostServiceTest {
         postVO.setPostTitle("첫번째 글!");
         postVO.setPostContent("테스트 글!");
 
-        postService.writePost(postVO);
+        Long id = postService.writePost(postVO);
+        log.info("id: {}", id);
     }
 
     @Test

@@ -14,6 +14,15 @@ public class MemberServiceTest {
     private MemberService memberService;
 
     @Test
+    public void testExistMemberEmail() {
+        String memberEmail = "world-tree__1023@naver.com";
+        boolean isExist = memberService.existMemberEmail(memberEmail);
+        String message = isExist ? "이메일이 중복되었습니다." : "이메일이 사용 가능합니다.";
+
+        log.info("isExist: {}, message: {}", isExist, message);
+    }
+
+    @Test
     public void testRegister() {
         MemberVO memberVO = new MemberVO();
         memberVO.setMemberEmail("test789@gmail.com");
